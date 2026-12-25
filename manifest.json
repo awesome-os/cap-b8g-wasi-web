@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.awesome-os.cap-b8g-wasi-web",
+  "name": "Awesome-OS B8G WASI Web Capability",
+  "version": "0.0.0-tf2cde25e.1d0a2863.bbbe22f2.0",
+  "license": "Apache-2.0",
+  "author": "awesome-os",
+  "description": "Pure browser/WebWorker-portable B8G SharedArrayBuffer ring binding (64B header / 64B SQ / 32B CQ, ABI magic 0x31473842) and WASI Preview 1 host with unified /b8g VFS mounting and strict capability gating. Zero node:* imports, zero npm dependencies.",
+  "kinds": [
+    "runtime",
+    "library"
+  ],
+  "isolation": "section",
+  "zone": "runtime",
+  "plane": "core",
+  "specialize": true,
+  "defaultProfile": "web(wasm32-simd)-wasi-wasm32",
+  "provides": [
+    "b8gWeb.createBinding",
+    "b8gWeb.createHost",
+    "b8gWeb.fetchAndRunWasi",
+    "b8gWeb.createMonotonicClock",
+    "b8gWeb.createVirtualClock"
+  ],
+  "requires": [],
+  "entryPoints": {
+    "main": "src/index.mts",
+    "capability": "src/capability.mts"
+  },
+  "triplet": {
+    "abi": "f2cde25e",
+    "signature": "1d0a2863",
+    "impl": "bbbe22f2"
+  }
+}

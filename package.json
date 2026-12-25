@@ -1,0 +1,19 @@
+{
+  "name": "@awesome-os/cap-b8g-wasi-web",
+  "version": "0.0.0-tf2cde25e.1d0a2863.bbbe22f2.0",
+  "type": "module",
+  "description": "Zero-dependency, browser/WebWorker-portable B8G SharedArrayBuffer ring binding and WASI Preview 1 host with /b8g SemVer-Triplet VFS mounting.",
+  "exports": {
+    ".": "./src/index.mts",
+    "./capability": "./src/capability.mts",
+    "./web-binding": "./src/web-binding.mts",
+    "./web-host": "./src/web-host.mts"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mts"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "Apache-2.0"
+}
