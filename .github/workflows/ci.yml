@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Run tests (with timing)
+        shell: bash
+        run: |
+          START_MS=$(node -e "console.log(Date.now())")
+          npm test
+          END_MS=$(node -e "console.log(Date.now())")
+          ELAPSED_MS=$((END_MS - START_MS))
+          echo "[timing] npm test -> ${ELAPSED_MS} ms"
+          echo "- \`npm test\` (${{ matrix.os }}): **${ELAPSED_MS} ms**" >> "$GITHUB_STEP_SUMMARY"
